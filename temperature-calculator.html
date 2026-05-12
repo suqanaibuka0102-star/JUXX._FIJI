@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.1);
+        }
+
+        select {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: white;
+            transition: border-color 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .convert-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .convert-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .convert-btn:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .reset-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .results-section {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .result-value {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .history-section {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-title {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .history-item {
+            background: white;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .history-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .empty-history {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            padding: 20px 0;
+        }
+
+        .clear-history-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .clear-history-btn:hover {
+            background: #ff5252;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .input-wrapper {
+                flex-direction: column;
+            }
+
+            select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌡️ Temperature Calculator</h1>
+        <p class="subtitle">Convert temperatures between Celsius, Fahrenheit, and Kelvin</p>
+
+        <div class="input-group">
+            <label for="temperature">Enter Temperature Value:</label>
+            <div class="input-wrapper">
+                <input 
+                    type="number" 
+                    id="temperature" 
+                    placeholder="Enter temperature value" 
+                    step="0.01"
+                >
+                <select id="unit">
+                    <option value="celsius">Celsius (°C)</option>
+                    <option value="fahrenheit">Fahrenheit (°F)</option>
+                    <option value="kelvin">Kelvin (K)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="convert-btn" onclick="convertTemperature()">Convert</button>
+            <button class="reset-btn" onclick="resetCalculator()">Reset</button>
+        </div>
+
+        <div id="results" class="results-section" style="display: none;">
+            <div class="result-item">
+                <span class="result-label">Celsius (°C):</span>
+                <span class="result-value" id="resultCelsius">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Fahrenheit (°F):</span>
+                <span class="result-value" id="resultFahrenheit">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Kelvin (K):</span>
+                <span class="result-value" id="resultKelvin">-</span>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <div class="history-title">📝 Conversion History</div>
+            <div id="history" class="empty-history">No conversions yet</div>
+            <button class="clear-history-btn" onclick="clearHistory()" id="clearBtn" style="display: none;">Clear History</button>
+        </div>
+    </div>
+
+    <script>
+        let conversionHistory = [];
+
+        function convertTemperature() {
+            const temperatureInput = document.getElementById('temperature').value;
+            const unit = document.getElementById('unit').value;
+
+            // Validate input
+            if (!temperatureInput || isNaN(temperatureInput)) {
+                alert('Please enter a valid temperature value');
+                return;
+            }
+
+            const temp = parseFloat(temperatureInput);
+            let celsius, fahrenheit, kelvin;
+
+            // Convert to Celsius first
+            switch(unit) {
+                case 'celsius':
+                    celsius = temp;
+                    break;
+                case 'fahrenheit':
+                    celsius = (temp - 32) * 5/9;
+                    break;
+                case 'kelvin':
+                    celsius = temp - 273.15;
+                    break;
+            }
+
+            // Convert to all units
+            fahrenheit = (celsius * 9/5) + 32;
+            kelvin = celsius + 273.15;
+
+            // Display results
+            document.getElementById('resultCelsius').textContent = celsius.toFixed(2);
+            document.getElementById('resultFahrenheit').textContent = fahrenheit.toFixed(2);
+            document.getElementById('resultKelvin').textContent = kelvin.toFixed(2);
+            document.getElementById('results').style.display = 'block';
+
+            // Add to history
+            addToHistory(temp, unit, celsius, fahrenheit, kelvin);
+        }
+
+        function addToHistory(temp, unit, celsius, fahrenheit, kelvin) {
+            const timestamp = new Date().toLocaleTimeString();
+            const historyEntry = {
+                input: `${temp}°${unit === 'celsius' ? 'C' : unit === 'fahrenheit' ? 'F' : 'K'}`,
+                output: `${celsius.toFixed(2)}°C / ${fahrenheit.toFixed(2)}°F / ${kelvin.toFixed(2)}K`,
+                time: timestamp
+            };
+
+            conversionHistory.unshift(historyEntry);
+
+            // Keep only last 10 entries
+            if (conversionHistory.length > 10) {
+                conversionHistory.pop();
+            }
+
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const historyDiv = document.getElementById('history');
+            const clearBtn = document.getElementById('clearBtn');
+
+            if (conversionHistory.length === 0) {
+                historyDiv.innerHTML = '<div class="empty-history">No conversions yet</div>';
+                clearBtn.style.display = 'none';
+            } else {
+                historyDiv.innerHTML = conversionHistory.map((entry, index) => `
+                    <div class="history-item">
+                        <strong>${entry.input}</strong> → ${entry.output}
+                        <br><small style="color: #999;">${entry.time}</small>
+                    </div>
+                `).join('');
+                clearBtn.style.display = 'block';
+            }
+        }
+
+        function resetCalculator() {
+            document.getElementById('temperature').value = '';
+            document.getElementById('unit').value = 'celsius';
+            document.getElementById('results').style.display = 'none';
+        }
+
+        function clearHistory() {
+            conversionHistory = [];
+            updateHistoryDisplay();
+        }
+
+        // Allow Enter key to convert
+        document.getElementById('temperature').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                convertTemperature();
+            }
+        });
+    </script>
+</body>
+</html>
